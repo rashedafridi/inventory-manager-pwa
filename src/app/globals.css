@@ -1,26 +1,350 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@config "../tailwind.config";
+
+/* Use .dark class instead of operating-system preference */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================
+   THEME TOKENS
+========================================= */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Semantic colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Inventory status colors */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+
+  /* Additional design tokens */
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.08);
+  --shadow-elevated: 0 8px 24px -8px rgb(0 0 0 / 0.12);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+:root {
+  /* color-scheme: light;
+
+  --background: #ffffff;
+  --foreground: #111827;
+
+  --card: #ffffff;
+  --card-foreground: #111827;
+
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+
+  --primary: #f97316;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f1f5f9;
+  --secondary-foreground: #334155;
+
+  --accent: #fff7ed;
+  --accent-foreground: #c2410c;
+
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #f97316;
+
+  --success: #16a34a;
+  --success-foreground: #ffffff;
+
+  --warning: #d97706;
+  --warning-foreground: #ffffff;
+
+  --danger: #dc2626;
+  --danger-foreground: #ffffff; */
+  /* .................dark......................... */
+  color-scheme: dark;
+
+  --background: #09090b;
+  --foreground: #fafafa;
+
+  --card: #18181b;
+  --card-foreground: #fafafa;
+
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+
+  --primary: #f97316;
+  --primary-foreground: #ffffff;
+
+  --secondary: #27272a;
+  --secondary-foreground: #e4e4e7;
+
+  --accent: #431407;
+  --accent-foreground: #fdba74;
+
+  --border: #3f3f46;
+  --input: #52525b;
+  --ring: #fb923c;
+
+  --success: #22c55e;
+  --success-foreground: #052e16;
+
+  --warning: #fbbf24;
+  --warning-foreground: #422006;
+
+  --danger: #f87171;
+  --danger-foreground: #450a0a;
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+.dark {
+  /* color-scheme: dark;
+
+  --background: #09090b;
+  --foreground: #fafafa;
+
+  --card: #18181b;
+  --card-foreground: #fafafa;
+
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+
+  --primary: #f97316;
+  --primary-foreground: #ffffff;
+
+  --secondary: #27272a;
+  --secondary-foreground: #e4e4e7;
+
+  --accent: #431407;
+  --accent-foreground: #fdba74;
+
+  --border: #3f3f46;
+  --input: #52525b;
+  --ring: #fb923c;
+
+  --success: #22c55e;
+  --success-foreground: #052e16;
+
+  --warning: #fbbf24;
+  --warning-foreground: #422006;
+
+  --danger: #f87171;
+  --danger-foreground: #450a0a; */
+  /* ....................................... */
+  color-scheme: light;
+
+  --background: #ffffff;
+  --foreground: #111827;
+
+  --card: #ffffff;
+  --card-foreground: #111827;
+
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+
+  --primary: #f97316;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f1f5f9;
+  --secondary-foreground: #334155;
+
+  --accent: #fff7ed;
+  --accent-foreground: #c2410c;
+
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #f97316;
+
+  --success: #16a34a;
+  --success-foreground: #ffffff;
+
+  --warning: #d97706;
+  --warning-foreground: #ffffff;
+
+  --danger: #dc2626;
+  --danger-foreground: #ffffff;
+}
+
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground font-sans antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: white;
   }
 }
+/* =========================================
+   RESPONSIVE APPLICATION NAVIGATION
+   Uses the shared theme tokens above.
+========================================= */
 
-body {
+.app-shell {
+  display: flex;
+  min-height: 100dvh;
+  width: 100%;
   background: var(--background);
+}
+
+.app-content {
+  min-width: 0;
+  min-height: 100dvh;
+  flex: 1;
+}
+
+.app-sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  width: 258px;
+  height: calc(100dvh - 75px);
+  flex: 0 0 258px;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  background: var(--card);
+  padding: 25px 16px 18px;
+}
+
+.app-brand {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  text-decoration: none;
+}
+
+.app-brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--primary) 24%, transparent);
+}
+
+.app-brand-mark svg { width: 23px; height: 23px; }
+.app-brand-copy { display: flex; min-width: 0; flex-direction: column; line-height: 1.2; }
+.app-brand-copy strong { font-size: 16px; font-weight: 750; letter-spacing: -0.035em; }
+.app-brand-copy small { margin-top: 4px; color: var(--muted-foreground); font-size: 9px; font-weight: 700; letter-spacing: .14em; }
+
+.app-sidebar-nav { display: flex; flex: 1; flex-direction: column; gap: 27px; overflow-y: auto; padding: 34px 0 18px; }
+.app-nav-group { display: flex; flex-direction: column; gap: 9px; }
+.app-nav-heading { padding: 0 12px; color: var(--muted-foreground); font-size: 9px; font-weight: 750; letter-spacing: .14em; }
+.app-nav-items { display: flex; flex-direction: column; gap: 4px; }
+.app-nav-link { position: relative; display: flex; min-height: 44px; align-items: center; gap: 12px; border-radius: 11px; padding: 0 12px; color: var(--muted-foreground); font-size: 13px; font-weight: 550; text-decoration: none; transition: background .18s ease, color .18s ease, transform .18s ease; }
+.app-nav-link:hover { background: var(--muted); color: var(--foreground); }
+.app-nav-link.is-active { background: var(--accent); color: var(--accent-foreground); font-weight: 700; }
+.app-nav-icon { width: 19px; height: 19px; flex: 0 0 19px; }
+.app-nav-active-dot { width: 6px; height: 6px; margin-left: auto; border-radius: 50%; background: var(--primary); }
+
+.app-sidebar-footer { display: flex; flex-direction: column; gap: 13px; border-top: 1px solid var(--border); padding: 17px 2px 0; }
+.app-account { display: flex; min-width: 0; align-items: center; gap: 10px; padding: 0 6px; }
+.app-avatar, .app-mobile-avatar { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border)); border-radius: 50%; background: var(--accent); color: var(--accent-foreground); font-size: 13px; font-weight: 750; }
+.app-account-copy { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.app-account-copy strong { overflow: hidden; color: var(--foreground); font-size: 11px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.app-account-copy small { color: var(--muted-foreground); font-size: 10px; text-transform: capitalize; }
+.app-signout, .app-more-signout { display: flex; width: 100%; min-height: 40px; align-items: center; gap: 12px; border: 0; border-radius: 10px; background: transparent; padding: 0 12px; color: var(--muted-foreground); font-size: 12px; font-weight: 600; text-align: left; transition: background .18s ease, color .18s ease; }
+.app-signout:hover, .app-more-signout:hover { background: var(--muted); color: var(--danger); }
+.app-mobile-header, .app-bottom-nav, .app-more-backdrop, .app-more-menu { display: none; }
+
+@media (max-width: 767px) {
+  .app-shell { display: block; padding-top: 66px; padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .app-content { min-height: calc(100dvh - 138px); }
+  .app-sidebar { display: none; }
+  .app-mobile-header { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; height: 66px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--card) 94%, transparent); padding: 0 17px; backdrop-filter: blur(18px); }
+  .app-brand-mobile { gap: 9px; padding: 0; }
+  .app-brand-mobile .app-brand-mark { width: 36px; height: 36px; flex-basis: 36px; border-radius: 11px; }
+  .app-brand-mobile .app-brand-mark svg { width: 20px; height: 20px; }
+  .app-brand-mobile .app-brand-copy strong { font-size: 14px; }
+  .app-brand-mobile .app-brand-copy small { font-size: 8px; }
+  .app-mobile-avatar { width: 32px; height: 32px; flex-basis: 32px; }
+  .app-bottom-nav { position: fixed; inset: auto 0 0; z-index: 45; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); min-height: calc(66px + env(safe-area-inset-bottom)); align-items: stretch; border-top: 1px solid var(--border); background: color-mix(in srgb, var(--card) 96%, transparent); padding: 6px 5px calc(6px + env(safe-area-inset-bottom)); backdrop-filter: blur(18px); }
+  .app-bottom-link { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 10px; background: transparent; color: var(--muted-foreground); font-size: 9px; font-weight: 600; text-decoration: none; transition: color .18s ease, background .18s ease; }
+  .app-bottom-link.is-active { background: var(--accent); color: var(--accent-foreground); }
+  .app-bottom-icon { width: 20px; height: 20px; }
+  .app-more-backdrop { position: fixed; inset: 0; z-index: 42; display: block; border: 0; background: rgb(0 0 0 / .42); }
+  .app-more-menu { position: fixed; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 46; display: flex; width: min(300px, calc(100vw - 24px)); flex-direction: column; gap: 4px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); padding: 12px; box-shadow: var(--shadow-elevated); animation: app-menu-in .16s ease-out; }
+  .app-more-menu-heading { display: flex; align-items: center; justify-content: space-between; padding: 4px 5px 9px; color: var(--foreground); font-size: 13px; }
+  .app-more-menu-heading button { display: grid; width: 30px; height: 30px; place-items: center; border: 0; border-radius: 8px; background: var(--muted); color: var(--muted-foreground); }
+  .app-more-menu-heading svg { width: 17px; height: 17px; }
+  .app-more-link { display: flex; min-height: 44px; align-items: center; gap: 12px; border-radius: 10px; padding: 0 10px; color: var(--muted-foreground); font-size: 12px; font-weight: 600; text-decoration: none; }
+  .app-more-link.is-active { background: var(--accent); color: var(--accent-foreground); }
+  .app-more-signout { margin-top: 5px; border-top: 1px solid var(--border); border-radius: 0 0 9px 9px; padding-top: 8px; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .app-sidebar { width: 226px; flex-basis: 226px; padding-right: 12px; padding-left: 12px; }
+}
+
+@keyframes app-menu-in {
+  from { opacity: 0; transform: translateY(7px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-nav-link, .app-bottom-link, .app-more-menu { animation: none; transition: none; }
 }
