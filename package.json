@@ -1,19 +1,30 @@
 {
-  "name": "pwa",
+  "name": "inventory-manager-pwa",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "devs": "next dev --experimental-https",
+    "build": "next build --debug-prerender",
     "start": "next start",
-    "lint": "eslint"
+    "serve": "npx serve@latest out",
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
+    "browser-image-compression": "^2.0.2",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "firebase": "^13.2.0",
+    "html5-qrcode": "^2.3.8",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "firebase-admin": "^14.5.0"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -21,7 +32,10 @@
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "firebase-tools": "^15.35.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.0",
+    "fake-indexeddb": "^6.2.4"
   }
 }
