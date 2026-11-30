@@ -1,4 +1,4 @@
-import type { StockBatch, SyncQueueItem } from "../../../types/inventory";
+import type { StockBatch, SyncQueueItem } from "@/typesAndConst/inventory";;
 import {
   claimOperation,
   getPendingOperations,

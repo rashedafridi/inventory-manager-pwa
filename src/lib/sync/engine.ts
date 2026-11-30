@@ -1,11 +1,11 @@
-import { dexieDb, openDexieDatabase } from "../db/dexie";
+import { dexieDb, openDexieDatabase }from "@/lib/dexie/db";;
 import { getFailedOperations, getQueueCount, releaseAuthenticationFailures, retryOperation } from "./queue";
 import { QueueProcessor, type QueueProcessingResult } from "./processor";
 import { FirestoreQueueAdapter } from "./firestore-adapter";
 import { pullRemoteChanges } from "./firestore-pull";
 import { updateSyncStatus } from "./status-store";
 import { getUnresolvedConflicts } from "./conflict-resolver";
-
+import { log } from "@/utils/log";
 export interface SyncRunSummary extends QueueProcessingResult {
   conflicts: number;
   pulled: { products: number; batches: number; transactions: number };
@@ -59,7 +59,7 @@ async function run(userId: string): Promise<SyncRunSummary> {
     if (queueResult.authenticationRequired) {
       updateSyncStatus({ syncing: false, authenticationRequired: true, error: "Sign in again to continue synchronization." });
     }
-    console.log('queueResult ----------------:>> ', queueResult);
+    log.log('queueResult ----------------:>> ', queueResult);
     const pulled = queueResult.authenticationRequired ? { products: 0, batches: 0, transactions: 0 } : await pullRemoteChanges(); // Engine downloads remote changes src/lib/sync/firestore-pull.ts → pullRemoteChanges()
     const [counts, conflicts] = await Promise.all([getQueueCount(userId), getUnresolvedConflicts(userId)]);
     const summary: SyncRunSummary = { ...queueResult, failed: counts.failed, pending: counts.pending + counts.processing, conflicts: conflicts.length, pulled };

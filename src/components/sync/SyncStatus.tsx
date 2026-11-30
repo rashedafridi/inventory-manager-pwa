@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSyncStatus } from "@/hooks/useSyncStatus";
-import { retryFailedSyncOperations, runSyncEngine } from "@/src/lib/sync/engine";
+import { retryFailedSyncOperations, runSyncEngine } from "@/lib/sync/engine";
 import ThemeToggle from "@/components/theme-toggle";
 
 function formatTime(value: number | null): string {

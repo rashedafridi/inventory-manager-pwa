@@ -5,7 +5,7 @@ import type {
   SyncStatus,
   SyncFailureKind,
 } from "../../../types/inventory";
-import { dexieDb, openDexieDatabase } from "../db/dexie";
+import { dexieDb, openDexieDatabase } from "@/lib/dexie/db";;
 import { notifySyncQueueChanged } from "./events";
 
 const DEFAULT_MAX_RETRIES = 8;

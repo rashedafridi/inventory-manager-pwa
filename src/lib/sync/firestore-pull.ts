@@ -11,15 +11,15 @@ import {
   type QueryConstraint,
 } from "firebase/firestore";
 
-import type { LocalProduct } from "../../../types/local-database";
+import type { LocalProduct } from "@/typesAndConst/local-database";
 import type {
   StockBatch,
   StockTransaction,
   SyncQueueItem,
-} from "../../../types/inventory";
+} from "@/typesAndConst/inventory";
 
 import { getDb, initializeFirebaseAuth } from "@/lib/firebase/client";
-import { dexieDb, openDexieDatabase } from "../db/dexie";
+import { dexieDb, openDexieDatabase } from "@/lib/dexie/db";;
 
 // --------------------------------------------------
 // Configuration

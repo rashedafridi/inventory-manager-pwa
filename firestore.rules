@@ -1,0 +1,203 @@
+rules_version = '2';
+// http://localhost:8080/v1/projects/inventory-manager-pwa/databases/(default)/documents:batchGet?key=AIza
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function activeUser() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isActive == true;
+    }
+
+    function admin() {
+      return activeUser()
+        && request.auth.token.admin == true
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+    
+    function validNotificationPreferences(preferences) {
+      return preferences is map
+        && preferences.keys().hasAll([
+          'pushEnabled',
+          'emailEnabled',
+          'expiryReminderDays'
+        ])
+        && preferences.keys().hasOnly([
+          'pushEnabled',
+          'emailEnabled',
+          'expiryReminderDays'
+        ])
+        && preferences.pushEnabled is bool
+        && preferences.emailEnabled is bool
+        && preferences.expiryReminderDays is list
+        && preferences.expiryReminderDays.size() <= 5
+        && preferences.expiryReminderDays.hasOnly([
+          30,
+          7,
+          1,
+          0,
+          -1
+        ]);
+    }
+    function validDevice(deviceId, data) {
+      return data.keys().hasOnly([
+          'token',
+          'platform',
+          'active',
+          'createdAt',
+          'updatedAt',
+          'lastSeenAt',
+          'deactivatedAt'
+        ])
+        && data.active is bool
+        && data.platform == 'web'
+        && data.updatedAt == request.time
+        && (
+          !data.active
+          || (
+            data.token is string
+            && data.token.size() >= 40
+            && data.token.size() <= 4096
+          )
+        );
+    }
+
+
+    match /users/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || admin());
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.role == "basic"
+        && request.resource.data.isActive == true;
+      allow update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["displayName", "lastLoginAt", "updatedAt", "notificationPreferences"])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["notificationPreferences"])
+          || (request.resource.data.notificationPreferences is map
+            && request.resource.data.notificationPreferences.keys().hasOnly(["pushEnabled", "emailEnabled", "expiryReminderDays"])
+            && request.resource.data.notificationPreferences.pushEnabled is bool
+            && request.resource.data.notificationPreferences.emailEnabled is bool
+            && request.resource.data.notificationPreferences.expiryReminderDays is list
+            && request.resource.data.notificationPreferences.expiryReminderDays.size() <= 5
+            && request.resource.data.notificationPreferences.expiryReminderDays.hasOnly([30, 7, 1, 0, -1])));
+      allow delete: if admin();
+    }
+
+    match /products/{productId} {
+      // allow read, write: if true;
+      allow read: if activeUser();
+
+      // Active admin and basic users may create products. The paired barcode
+      // registry write makes barcode uniqueness atomic with product creation.
+      allow create: if activeUser()
+        && request.resource.data.id == productId
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 220
+        && request.resource.data.sku is string
+        && request.resource.data.unit is string
+        // && request.resource.data.isDeleted == false
+        // && request.resource.data.totalStock == 0
+        && request.resource.data.lowStockThreshold is number
+        && request.resource.data.lowStockThreshold >= 0
+        // && (request.resource.data.barcodeKey == null
+        //   || getAfter(/databases/$(database)/documents/productBarcodes/$(request.resource.data.barcodeKey)).data.productId == productId);
+
+      // Only admins can edit product metadata or soft-delete a product.
+      // Stock totals, identity, and original creator are not client-editable.
+      allow update: if admin()
+        && request.resource.data.id == resource.data.id
+        // && request.resource.data.createdAt == resource.data.createdAt
+        // && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 220
+        // && request.resource.data.totalStock == resource.data.totalStock
+        // && (request.resource.data.isDeleted == true
+        //   || request.resource.data.barcodeKey == null
+        //   || getAfter(/databases/$(database)/documents/productBarcodes/$(request.resource.data.barcodeKey)).data.productId == productId);
+
+      allow delete: if false;
+    }
+
+    match /productBarcodes/{barcodeKey} {
+      // allow read, write: if true;
+      allow read: if activeUser();
+      allow create: if activeUser();
+      allow delete: if admin();
+      //   && request.resource.data.productId is string
+      //   && request.resource.data.createdBy == request.auth.uid
+      //   && getAfter(/databases/$(database)/documents/products/$(request.resource.data.productId)).data.barcodeKey == barcodeKey;
+      // allow update: if admin()
+      //   && request.resource.data.productId == resource.data.productId
+      //   && getAfter(/databases/$(database)/documents/products/$(request.resource.data.productId)).data.barcodeKey == barcodeKey;
+      // allow delete: if admin()
+      //   && (getAfter(/databases/$(database)/documents/products/$(resource.data.productId)).data.isDeleted == true
+      //     || getAfter(/databases/$(database)/documents/products/$(resource.data.productId)).data.barcodeKey != barcodeKey);
+    }
+
+    match /stockBatches/{batchId} {
+      // allow read, write: if true;
+      allow read: if activeUser();
+      allow create: if activeUser();
+      allow update: if activeUser();
+      allow delete: if admin();
+      allow create, update, delete: if false;
+    }
+
+    match /stockOperations/{operationId} {
+      allow read: if activeUser();
+
+      allow create: if activeUser()
+        && request.resource.data.uid == request.auth.uid
+        // && request.resource.data.operationId == operationId;
+
+      allow update, delete: if false;
+    }
+
+    match /stockTransactions/{transactionId} {
+      // allow read, write: if true;
+      allow read: if activeUser();
+      allow create: if activeUser();
+      allow create, update, delete: if false;
+    }
+
+    match /users/{userId}/devices/{deviceId} {
+      allow read, write: if true;
+      // Device tokens are managed only by authenticated server routes.
+      // allow read, write: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow read, write: if true;
+      allow read: if activeUser() && resource.data.userId == request.auth.uid;
+      allow update: if activeUser()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "readAt"])
+        && request.resource.data.status == "read";
+      allow create, delete: if false;
+    }
+
+    match /notificationDeliveries/{deliveryId} {
+      allow read, write: if false;
+    }
+
+    match /syncOperations/{operationId} {
+      // allow read, write: if true;
+      allow read: if activeUser();
+
+      allow create: if activeUser()
+        // && request.resource.data.uid == request.auth.uid
+        // && request.resource.data.operationId == operationId;
+
+      allow update, delete: if false;
+    }
+
+  }
+}

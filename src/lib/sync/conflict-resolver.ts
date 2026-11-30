@@ -1,5 +1,5 @@
-import type { Product, SyncConflict, SyncQueueItem } from "../../../types/inventory";
-import { dexieDb, openDexieDatabase } from "../db/dexie";
+import type { Product, SyncConflict, SyncQueueItem } from "@/typesAndConst/inventory";;
+import { dexieDb, openDexieDatabase } from "@/lib/dexie/db";
 
 export interface ProductVersionComparison {
   conflict: boolean;
