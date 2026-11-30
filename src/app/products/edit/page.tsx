@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import ProductForm, { type ProductFormValues } from "@/components/products/ProductForm";
 import { useAuth } from "@/contexts/AuthContext";
@@ -12,7 +12,7 @@ import type { DocumentData } from "firebase/firestore";
 export default function EditProductPage() {
     //   const params = useParams<{ productId: string }>();
     const searchParams = useSearchParams();
-    const productId = searchParams.get("id");
+    const productId: string | null = searchParams.get("id");
     // console.log('productId :>> ', productId);
     const router = useRouter();
     const { user, isAdmin } = useAuth();
@@ -23,7 +23,7 @@ export default function EditProductPage() {
     useEffect(() => {
         let active = true;
 
-        getProductById(productId).then((result) => { if (active) setProduct(result); })
+        getProductById(productId ?? "").then((result) => { if (active) setProduct(result); })
             .catch((loadError: unknown) => { if (active) setError(loadError instanceof Error ? loadError.message : "Unable to load product."); })
             .finally(() => { if (active) setLoading(false); });
         return () => { active = false; };
@@ -31,7 +31,7 @@ export default function EditProductPage() {
 
     async function handleUpdate(values: ProductFormValues) {
         if (!user || !isAdmin) throw new Error("Only administrators can edit products.");
-        await updateProduct(productId, { ...values, userId: user.uid });
+        await updateProduct(productId ?? "", { ...values, userId: user.uid });
         router.push(`/products/view?id=${productId}`);
     }
 
