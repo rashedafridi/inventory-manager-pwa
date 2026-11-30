@@ -1,0 +1,1 @@
+export { getFirebaseStorage } from "./client";
