@@ -8,21 +8,24 @@
     "sw:dev": "node src/scripts/build-service-workers.mjs",
     "sw:prod": "node src/scripts/build-service-workers.mjs --prod",
     "build:dev": "npm run sw:dev && dotenv -e .env.development -- cross-env IS_TEST_BUILD=true next build && node src/scripts/build-precache-manifest.mjs",
-    "build": "npm run sw:prod && next build && node src/scripts/build-precache-manifest.mjs",
+    "build": "npm run sw:prod && dotenv -e .env.production -- cross-env IS_TEST_BUILD=false next build && node src/scripts/build-precache-manifest.mjs",
     "start": "next start",
     "serve": "npx serve@latest out",
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-
-
-  "worker:deploy": "wrangler deploy -c worker/notifications/wrangler.toml",
-  "worker:dev": "wrangler dev --test-scheduled --port 8786 -c worker/notifications/wrangler.toml",
-  "workerR2:deploy": "wrangler deploy -c worker/R2-upload/wrangler.jsonc",
-  "workerR2:dev": "wrangler dev  -c worker/R2-upload/wrangler.jsonc",
-  "cf-typegen": "wrangler types -c worker/notifications/wrangler.toml -c worker/R2-upload/wrangler.jsonc worker/worker-configuration.d.ts"
+    "worker:deploy": "wrangler deploy -c worker/notifications/wrangler.toml",
+    "worker:dev": "wrangler dev --test-scheduled --port 8786 -c worker/notifications/wrangler.toml",
+    "workerR2:deploy": "wrangler deploy -c worker/R2-upload/wrangler.jsonc",
+    "workerR2:dev": "wrangler dev  -c worker/R2-upload/wrangler.jsonc",
+    "cf-typegen": "wrangler types -c worker/notifications/wrangler.toml -c worker/R2-upload/wrangler.jsonc worker/worker-configuration.d.ts",
+    "deploy:worker": "node scripts/worker-deploy.mjs",
+    "deploy:firebase": "dotenv -e .env.production node scripts/firebase-deploy.mjs",
+    "deploy:prod": "node scripts/worker-deploy.mjs && node scripts/firebase-deploy.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1184.0",
+    "@aws-sdk/s3-request-presigner": "^3.1184.0",
     "browser-image-compression": "^2.0.2",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",

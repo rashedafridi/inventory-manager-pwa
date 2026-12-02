@@ -6,7 +6,6 @@ workers_dev = false
 
 [vars]
 BUSINESS_TIME_ZONE = "UTC"
-APP_BASE_URL = "https://inventory.example.com"
 EMAIL_FROM = "Inventory Manager <notifications@im.wisetechbuilder.com>"
 MAX_BATCHES_PER_RUN = "5000"
 
