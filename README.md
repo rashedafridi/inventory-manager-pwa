@@ -1,4 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Building a robust, offline-first Product Stock Management PWA App
+
+## Technology Stack
+
+<p align="center">
+ <img src="https://go-skill-icons.vercel.app/api/icons?i=nextjs,firebase,workers,cloudflare,pwa,git" alt="html5-qrcode" />
+
+</p>
+
+| Technology               | Responsibility                                      |
+| ------------------------ | --------------------------------------------------- |
+| Next.js                  | UI, routing, static generation                      |
+| Dexie.js                 | Local database and offline operations               |
+| Firebase                 | Auth User authentication                            |
+| Firestore                | Cloud database                                      |
+| html5-qrcode             | Barcode/QR scanning                                 |
+| Image compression        | Reduce product image size                           |
+| Service Worker           | Caching, push notifications, background sync        |
+| Cloudflare Workers       | Expiry checks and email notifications, R2 for image |
+| Firebase Cloud Messaging | Web push notifications                              |
+
+## UI preview
+
+<p align="center">
+  <img src="./asset/PC.png"  width="70%" alt="PC Dashbord" >
+  <img src="./asset/SP.png"  width="25%" alt="mobile Dashbord" >
+</p>
 
 ## Getting Started
 
@@ -6,12 +32,15 @@ First, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+
+```bash
+// to use firebase emulator
+npx firebase emulators:start --only auth,firestore,storage --import=./emulator-data --export-on-exit --project <project>
+```
+
+```bash
+npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
@@ -20,7 +49,7 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## Learn More about Next.js
 
 To learn more about Next.js, take a look at the following resources:
 
@@ -29,8 +58,10 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy firebase and cloudflare worker
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+create require firebase and cloudflare resource first, update the `.env.production` before Deploying.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run deploy:prod
+```
