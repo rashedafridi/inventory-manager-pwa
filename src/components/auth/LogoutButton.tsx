@@ -36,7 +36,7 @@ export default function LogoutButton({
       }
       await logout();
 
-      router.replace("/login");
+      router.replace("/auth/login");
       router.refresh();
     } catch (err) {
       setError(

@@ -135,7 +135,7 @@ export default function LoginForm() {
           </button>
           <div className="text-right">
             <Link
-              href="/forgot-password"
+              href="/auth/forgot-password"
               className="text-sm font-medium text-primary underline-offset-4 hover:underline"
             >
               Forgot password?

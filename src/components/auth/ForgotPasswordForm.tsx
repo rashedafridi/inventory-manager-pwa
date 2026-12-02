@@ -61,7 +61,7 @@ export default function ForgotPasswordForm() {
             </p>
 
             <Link
-              href="/login"
+              href="/auth/login"
               className="inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
             >
               Back to sign in
@@ -111,7 +111,7 @@ export default function ForgotPasswordForm() {
 
             <div className="text-center">
               <Link
-                href="/login"
+                href="/auth/login"
                 className="text-sm font-medium text-primary underline-offset-4 hover:underline"
               >
                 Back to sign in

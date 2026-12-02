@@ -15,26 +15,7 @@ const OFFLINE_URL = "/offline";
 const BACKGROUND_SYNC_TAG = "inventory-manager-sync";
 const APP_STATIC_PATHS = "__APP_STATIC_PATHS__";
 const APP_SHELL_PATHS = new Set("__APP_SHELL_PATHS__");
-// = new Set([
-//   "/",
-//   "/dashboard",
-//   "/expiry",
-//   "/forgot-password",
-//   "/input",
-//   "/login",
-//   "/notifications",
-//   "/products",
-//   "/products/edit",
-//   "/products/new",
-//   "/products/view",
-//   "/scan-test",
-//   "/stock",
-//   "/stock/adjustment",
-//   "/stock/history",
-//   "/stock/in",
-//   "/stock/out",
-//   "/offline",
-// ]);
+
 const MAX_STATIC_ENTRIES = 200;
 const pendingSyncAcks = new Map();
 

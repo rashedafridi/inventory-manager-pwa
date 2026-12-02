@@ -128,7 +128,7 @@ export async function requestPasswordReset(
     const auth = await initializeFirebaseAuth();
 
     await sendPasswordResetEmail(auth, normalizedEmail, {
-      url: `${window.location.origin}/login`,
+      url: `${window.location.origin}/auth/login`,
       handleCodeInApp: false,
     });
   } catch (error) {

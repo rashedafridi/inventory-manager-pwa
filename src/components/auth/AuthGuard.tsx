@@ -13,9 +13,9 @@ interface AuthGuardProps {
 
 // Routes accessible without authentication.
 const publicRoutes = [
-  "/login",
+  "/auth/login",
   "/register",
-  "/forgot-password",
+  "/auth/forgot-password",
   "/scan-test"
 ];
 
@@ -44,7 +44,7 @@ export default function AuthGuard({
     if (status === "unauthenticated" && !isPublic) {
       const redirectTo = encodeURIComponent(pathname);
 
-      router.replace(`/login?redirectTo=${redirectTo}`);
+      router.replace(`/auth/login?redirectTo=${redirectTo}`);
     }
   }, [status, isPublic, pathname, router]);
 
