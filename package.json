@@ -5,12 +5,22 @@
   "scripts": {
     "dev": "next dev",
     "devs": "next dev --experimental-https",
-    "build": "next build --debug-prerender",
+    "sw:dev": "node src/scripts/build-service-workers.mjs",
+    "sw:prod": "node src/scripts/build-service-workers.mjs --prod",
+    "build:dev": "npm run sw:dev && dotenv -e .env.development -- cross-env IS_TEST_BUILD=true next build && node src/scripts/build-precache-manifest.mjs",
+    "build": "npm run sw:prod && next build && node src/scripts/build-precache-manifest.mjs",
     "start": "next start",
     "serve": "npx serve@latest out",
     "lint": "eslint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+
+
+  "worker:deploy": "wrangler deploy -c worker/notifications/wrangler.toml",
+  "worker:dev": "wrangler dev --test-scheduled --port 8786 -c worker/notifications/wrangler.toml",
+  "workerR2:deploy": "wrangler deploy -c worker/R2-upload/wrangler.jsonc",
+  "workerR2:dev": "wrangler dev  -c worker/R2-upload/wrangler.jsonc",
+  "cf-typegen": "wrangler types -c worker/notifications/wrangler.toml -c worker/R2-upload/wrangler.jsonc worker/worker-configuration.d.ts"
   },
   "dependencies": {
     "browser-image-compression": "^2.0.2",
@@ -24,15 +34,17 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
     "@firebase/rules-unit-testing": "^6.0.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
-    "@types/node": "^20",
+    "@types/node": "^26.6.11",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.0",
     "babel-plugin-react-compiler": "1.0.0",
+    "dotenv-cli": "^11.1.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "fake-indexeddb": "^6.2.4",
@@ -41,6 +53,7 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.1"
   }
 }

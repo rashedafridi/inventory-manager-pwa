@@ -1,7 +1,21 @@
 import type { NextConfig } from "next";
+import { loadEnvConfig } from '@next/env';
 const isTestBuild = process.env.IS_TEST_BUILD === "true";
+
+
 const nextConfig: NextConfig = {
   /* config options here */
+  
+  // Remove console logs in production, but keep them during test builds
+  compiler: {
+    // removeConsole: !isTestBuild
+    //   ? {
+    //       exclude: ["error", "warn"], // Optional: keeps console.error and console.warn
+    //     }
+    //   : false,
+    // removeConsole: true
+  },
+  
   productionBrowserSourceMaps: isTestBuild, // 👈 Shows original unminified code in DevTools
   typescript: {
     // Allows production builds to complete even if your project has type errors

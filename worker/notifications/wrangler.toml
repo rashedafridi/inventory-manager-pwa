@@ -1,0 +1,21 @@
+name = "inventory-manager-expiry-notifications"
+main = "index.ts"
+compatibility_date = "2026-11-10"
+workers_dev = false
+
+
+[vars]
+BUSINESS_TIME_ZONE = "UTC"
+APP_BASE_URL = "https://inventory.example.com"
+EMAIL_FROM = "Inventory Manager <notifications@im.wisetechbuilder.com>"
+MAX_BATCHES_PER_RUN = "5000"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+# Configure secrets with `wrangler secret put`:
+# FIREBASE_PROJECT_ID
+# FIREBASE_CLIENT_EMAIL
+# FIREBASE_PRIVATE_KEY
+# RESEND_API_KEY
+# FCM_PROJECT_ID (optional; defaults to FIREBASE_PROJECT_ID)

@@ -29,9 +29,15 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+firestore-debug*
+firebase-debug.log
 
 # env files (can opt-in for committing if needed)
 .env*
+
+# Environment files
+.env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +45,22 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+certificates
+# Cloudflare local development secrets and generated state
+.dev.vars
+.wrangler/
+
+# firebase emulator backup path
+/emulator-data
+.firebase
+.firebaserc
+
+# build path
+/out
+# https certificates path
+/certificates
+
+# service worker
+/public/*sw.js
