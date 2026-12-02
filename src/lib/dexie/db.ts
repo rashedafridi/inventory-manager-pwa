@@ -98,16 +98,7 @@ export class StockManagementDatabase extends Dexie {
 export const dexieDb = new StockManagementDatabase();
 
 let openingDatabase: Promise<StockManagementDatabase> | undefined;
-// let legacyMigration: Promise<void> | undefined;
 
-// async function ensureLegacyMigration(target: StockManagementDatabase): Promise<void> {
-//   if (!legacyMigration) {
-//     legacyMigration = import("./legacy-migration")
-//       .then(({ migrateLegacyStockDatabase }) => migrateLegacyStockDatabase(target))
-//       .finally(() => { legacyMigration = undefined; });
-//   }
-//   await legacyMigration;
-// }
 
 /** Opens the local database on demand. Call this from browser-side code only. */
 export function openDexieDatabase(): Promise<StockManagementDatabase> {

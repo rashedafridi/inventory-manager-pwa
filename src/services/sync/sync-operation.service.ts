@@ -14,7 +14,7 @@ import type {
   StockBatch,
   StockTransaction,
   SyncQueueItem,
-} from "@/types/inventory";
+} from "@/typesAndConst/inventory";
 
 import { allocateFefo } from "@/services/fefo.service";
 

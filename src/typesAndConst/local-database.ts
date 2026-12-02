@@ -10,12 +10,8 @@ export interface LocalProduct extends Product {
   nameLowercase?: string;
   cachedAt?: Timestamp;
   /** Quantity retained from the pre-batch legacy product schema for review. */
-  // legacyQuantity?: number;
-  // legacyExpiryDate?: string;
-  // legacyManufactureDate?: string;
-  // legacyPrice?: number;
-  // legacyBuyingPrice?: number;
-  // isDeleted: number;
+
+  isDeleted: number;
 }
 
 /**

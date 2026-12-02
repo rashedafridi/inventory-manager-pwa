@@ -56,6 +56,7 @@ export interface Product {
 
   name: string;
   description?: string;
+  nameLowercase?: string;
 
   sku: string;
   barcode?: string;
@@ -335,8 +336,8 @@ export const enum ConflictKind {
   permission = "permission",
   validation = "validation",
   unknown = "unknown",
-  legacy_opening_balance = "legacy_opening_balance",
-  legacy_product_pending = "legacy_product_pending",
+  // legacy_opening_balance = "legacy_opening_balance",
+  // legacy_product_pending = "legacy_product_pending",
 }
 export const enum ConflictKindStatus {
   unresolved = "unresolved",

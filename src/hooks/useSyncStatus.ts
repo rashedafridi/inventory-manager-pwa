@@ -29,7 +29,7 @@ export function useSyncStatus() {
     await openDexieDatabase();
     const [allItems, allConflicts] = await Promise.all([dexieDb.syncQueue.toArray(), dexieDb.syncConflicts.where("status").equals("unresolved").toArray()]);
     const items = allItems.filter((item) => !user?.uid || item.userId === user.uid);
-    const conflictItems = allConflicts.filter((item) => !user?.uid || item.userId === user.uid || item.userId === "legacy-migration").sort((a, b) => b.createdAt - a.createdAt);
+    const conflictItems = allConflicts.filter((item) => !user?.uid || item.userId === user.uid ).sort((a, b) => b.createdAt - a.createdAt);
     return {
       pending: items.filter((item) => item.status === SyncStatus.pending).length,
       processing: items.filter((item) => item.status === SyncStatus.processing).length,

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f59e0b">
+    <title>You're offline · Inventory Manager</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      * { box-sizing: border-box; }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: #f8fafc; color: #172033; }
+      main { width: min(100%, 440px); padding: 32px; border: 1px solid #e2e8f0; border-radius: 24px; background: #fff; box-shadow: 0 12px 40px rgb(15 23 42 / 8%); text-align: center; }
+      .mark { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 22px; border-radius: 22px; background: #ffedd5; color: #c2410c; font-size: 32px; font-weight: 800; }
+      h1 { margin: 0; font-size: 1.6rem; letter-spacing: -.03em; }
+      p { margin: 12px 0 24px; color: #64748b; line-height: 1.6; }
+      .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+      a, button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border: 1px solid #cbd5e1; border-radius: 12px; background: transparent; color: inherit; font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; }
+      a.primary { border-color: #f59e0b; background: #f59e0b; color: #1f2937; }
+      @media (prefers-color-scheme: dark) { body { background: #0f172a; color: #f8fafc; } main { border-color: #334155; background: #1e293b; } p { color: #cbd5e1; } a, button { border-color: #475569; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mark" aria-hidden="true">IM</div>
+      <h1>You're offline</h1>
+      <p>We couldn't load this page because there's no internet connection. Your saved inventory and queued changes remain on this device. Reconnect and try again, or return to the app if its shell is available.</p>
+      <div class="actions">
+        <button type="button" onclick="window.location.reload()">Try again</button>
+        <a class="primary" href="/">Open app</a>
+      </div>
+    </main>
+  </body>
+</html>

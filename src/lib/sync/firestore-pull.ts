@@ -357,25 +357,7 @@ function normalizeProduct(
 
     cachedAt: Date.now(),
 
-    ...(current?.legacyQuantity !== undefined
-      ? { legacyQuantity: current.legacyQuantity }
-      : {}),
 
-    ...(current?.legacyExpiryDate
-      ? { legacyExpiryDate: current.legacyExpiryDate }
-      : {}),
-
-    ...(current?.legacyManufactureDate
-      ? { legacyManufactureDate: current.legacyManufactureDate }
-      : {}),
-
-    ...(current?.legacyPrice !== undefined
-      ? { legacyPrice: current.legacyPrice }
-      : {}),
-
-    ...(current?.legacyBuyingPrice !== undefined
-      ? { legacyBuyingPrice: current.legacyBuyingPrice }
-      : {}),
   } as LocalProduct;
 }
 
