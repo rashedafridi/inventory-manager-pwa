@@ -1,15 +1,13 @@
 import fs from "node:fs";
-import nextEnv from "@next/env";
 import swc from "next/dist/build/swc/index.js";
 
-const { loadEnvConfig } = nextEnv;
-loadEnvConfig(process.cwd());
 
 const isProd = process.argv.includes("--prod");
 let swCode = fs.readFileSync("src/service-worker/sw.ts", "utf8");
 let fmswCode = fs.readFileSync("src/service-worker/firebase-messaging-sw.ts", "utf8");
 
 // 1. Replace process.env.NEXT_PUBLIC_* with values from .env.local
+// console.log(process.env,"---------------------------build servise worker--------------------------------");
 for (const [key, value] of Object.entries(process.env)) {
   if (key.startsWith("NEXT_PUBLIC_")) {
     swCode = swCode.replaceAll(`process.env.${key}`, JSON.stringify(value));

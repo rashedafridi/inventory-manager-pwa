@@ -1545,15 +1545,16 @@ export default {
     env: Env,
     context: { waitUntil(promise: Promise<unknown>): void },
   ) {
-    // context.waitUntil(
-    //   runExpiryNotificationJob(env).catch((error) => {
-    //     log(LogLevel.Error, "expiry_job_failed", {
-    //       error: error instanceof Error ? error.message : "unknown",
-    //     });
+    context.waitUntil(
+      runExpiryNotificationJob(env).catch((error) => {
+        log(LogLevel.Error, "expiry_job_failed", {
+          error: error instanceof Error ? error.message : "unknown",
+        });
 
-    //     throw error;
-    //   }),
-    // );
+        throw error;
+      }),
+    );
+
     // context.waitUntil(
     //   sendPush(env, {token:"f0HrOONL4HPcydAgis7NV9:APA91bH5pA-IB3gQFIH-NHFyYL9fRkqoV7urYA88o6Li5sWUMc30k2jkixM2FG9l9n-uzFlYK27vDv06oyso3DLfqRkPwtviMtb9oVHm7QTyM8aeeGXZ5d8"}, "notificationId", 10).catch((error) => {
     //     log(LogLevel.Error, "expiry_job_failed", {
@@ -1580,15 +1581,15 @@ export default {
     //     throw error;
     //   }),
     // );
-    context.waitUntil(
-      varifyEmail(env,  "rashedafridi@gmail.com" ).catch((error) => {
-        log(LogLevel.Error, "expiry_job_failed", {
-          error: error instanceof Error ? error.message : "unknown",
-        });
+    // context.waitUntil(
+    //   varifyEmail(env,  "rashedafridi@gmail.com" ).catch((error) => {
+    //     log(LogLevel.Error, "expiry_job_failed", {
+    //       error: error instanceof Error ? error.message : "unknown",
+    //     });
 
-        throw error;
-      }),
-    );
+    //     throw error;
+    //   }),
+    // );
   },
 
   async fetch() {

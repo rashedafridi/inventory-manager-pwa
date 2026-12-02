@@ -43,16 +43,6 @@
       ]
     },
     {
-      "collectionGroup": "stockBatches",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "expiryDate",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
       "collectionGroup": "stockTransactions",
       "queryScope": "COLLECTION",
       "fields": [

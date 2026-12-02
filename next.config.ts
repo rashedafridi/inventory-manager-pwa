@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { loadEnvConfig } from '@next/env';
+// import { loadEnvConfig } from '@next/env';
 const isTestBuild = process.env.IS_TEST_BUILD === "true";
 
 

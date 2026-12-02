@@ -5,10 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "devs": "next dev --experimental-https",
-    "sw:dev": "node src/scripts/build-service-workers.mjs",
-    "sw:prod": "node src/scripts/build-service-workers.mjs --prod",
-    "build:dev": "npm run sw:dev && dotenv -e .env.development -- cross-env IS_TEST_BUILD=true next build && node src/scripts/build-precache-manifest.mjs",
-    "build": "npm run sw:prod && dotenv -e .env.production -- cross-env IS_TEST_BUILD=false next build && node src/scripts/build-precache-manifest.mjs",
+    "sw:dev": "dotenv -e .env.development node src/scripts/build-service-workers.mjs",
+    "sw:prod": "dotenv -e .env.production node src/scripts/build-service-workers.mjs --prod",
+    "build:dev": "dotenv -e .env.development -v IS_TEST_BUILD=true -- sh -c 'npm run sw:dev && next build && node src/scripts/build-precache-manifest.mjs'",
+    "build": "dotenv -e .env.production -v IS_TEST_BUILD=false -- sh -c 'npm run sw:prod && next build && node src/scripts/build-precache-manifest.mjs'",
     "start": "next start",
     "serve": "npx serve@latest out",
     "lint": "eslint",
@@ -21,7 +21,7 @@
     "cf-typegen": "wrangler types -c worker/notifications/wrangler.toml -c worker/R2-upload/wrangler.jsonc worker/worker-configuration.d.ts",
     "deploy:worker": "node scripts/worker-deploy.mjs",
     "deploy:firebase": "dotenv -e .env.production node scripts/firebase-deploy.mjs",
-    "deploy:prod": "node scripts/worker-deploy.mjs && node scripts/firebase-deploy.mjs"
+    "deploy:prod": "npm run deploy:worker && npm run deploy:firebase"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1184.0",

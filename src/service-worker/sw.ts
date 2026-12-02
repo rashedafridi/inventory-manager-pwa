@@ -1,3 +1,26 @@
+// import { log } from "@/utils/log";
+const log = {
+  isDev: process.env.NEXT_PUBLIC_ENABLE_LOGS === "true" ? true : false, // Set to false in production to disable logs
+
+  log(...args: unknown[]) {
+    if (this.isDev) {
+      console.log(`[LOG ${new Date().toISOString()}]:`, ...args);
+    }
+  },
+
+  warn(...args: unknown[]) {
+    if (this.isDev) {
+      console.warn(`[WARN ${new Date().toISOString()}]:`, ...args);
+    }
+  },
+
+  error(...args: unknown[]) {
+    // Usually keep errors enabled even in production
+    if (this.isDev) {
+    console.error(`[ERROR ${new Date().toISOString()}]:`, ...args);
+    }
+  }
+};
 /* Inventory Manager service worker. Bump CACHE_VERSION when changing this file. */
 const CACHE_VERSION = "v1-__hash__";
 
@@ -5,7 +28,7 @@ const CACHE_VERSION = "v1-__hash__";
 try {
   importScripts("/firebase-messaging-sw.js");
 } catch (error) {
-  console.warn("FCM background messaging is unavailable:", error);
+  log.warn("FCM background messaging is unavailable:", error);
 }
 const CACHE_PREFIX = "inventory-manager-pwa-";
 const STATIC_CACHE = `${CACHE_PREFIX}static-${CACHE_VERSION}`;
@@ -213,7 +236,7 @@ self.addEventListener("message", (event) => {
 });
 
 function isSafeStaticRequest(request, url) {
-  console.log("url being chacked for safe for static :>> ", url.href);
+  log.log("url being chacked for safe for static :>> ", url.href);
   if (request.method !== "GET" || url.origin !== self.location.origin)
     return false;
   if (request.headers.has("authorization")) return false;
@@ -250,7 +273,7 @@ async function handleStaticRequest(request) {
   const cache = await caches.open(STATIC_CACHE);
   const cached = await cache.match(request, { ignoreSearch: true });
   if (cached) {
-    console.log("catch hit handleStaticRequest -------------");
+    log.log("catch hit handleStaticRequest -------------");
     return cached;
   }
   const response = await fetch(request);
@@ -262,7 +285,7 @@ async function handleNavigation(request) {
   // const url = new URL(request.url);
   // const pathname = normalizePath(url.pathname);
   // const isAppShell = APP_SHELL_PATHS.has(pathname);
-  // console.log('{is catch hit}} :>> ', {isAppShell, pathname, url, request});
+  // log.log('{is catch hit}} :>> ', {isAppShell, pathname, url, request});
   // try {
   //   const response = await fetch(request);
   //   // Only the generic dashboard shell is cached. Product/API data is loaded client-side
@@ -282,7 +305,7 @@ async function handleNavigation(request) {
   //   }
   //   return response;
   // } catch {
-  //   console.log("loading from catch");
+  //   log.log("loading from catch");
   //   if (isAppShell) {
   //     const shell = await caches.open(SHELL_CACHE);
   //     const cached = await shell.match(request);
@@ -304,11 +327,11 @@ async function handleNavigation(request) {
   if (!self.navigator.onLine && isAppShell) {
     const cached = await matchOfflineShell(request);
     if (cached) {
-      console.log("catch hit  handleNavigation -------------", url.href);
+      log.log("catch hit  handleNavigation -------------", url.href);
       return cached;
     }
   }
-  console.log("catch not match  handleNavigation -------------", url.href);
+  log.log("catch not match  handleNavigation -------------", url.href);
 
   try {
     const response = await fetch(request);
@@ -350,17 +373,17 @@ async function handleNavigation(request) {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
-  console.log("catch mach test ------url, mode-------", url.href, request.mode);
+  log.log("catch mach test ------url, mode-------", url.href, request.mode);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
-    console.log("catch mach handleNavigation -------------", url.href);
+    log.log("catch mach handleNavigation -------------", url.href);
     event.respondWith(handleNavigation(request));
     return;
   }
 
   if (isSafeStaticRequest(request, url)) {
-    console.log("catch mach handleStaticRequest -------------", url.href);
+    log.log("catch mach handleStaticRequest -------------", url.href);
     event.respondWith(handleStaticRequest(request).catch(() => fetch(request)));
   }
 });

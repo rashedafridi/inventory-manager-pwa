@@ -7,7 +7,7 @@ const OUT_DIR = path.resolve("out");
 const SW_PATH = path.resolve("out/sw.js");
 const routes = new Set();
 const assets = new Set();
-
+// console.log(process.env,"---------------------------build menefast--------------------------------");
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const fullPath = path.join(dir, entry.name);
